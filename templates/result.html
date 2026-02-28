@@ -1,12 +1,36 @@
 {% extends "base.html" %}
+
 {% block content %}
-    <h2 class="mb-3">Conversion Result</h2>
-    <p class="lead">Your GIF has been converted. You can download the header file or copy the code below.</p>
+<section class="py-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="main-card text-start">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-success bg-opacity-10 p-3 rounded-circle me-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="text-success bi bi-check-circle-fill" viewBox="0 0 16 16">
+                          <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                        </svg>
+                    </div>
+                    <h2 class="h3 mb-0">Conversion Successful</h2>
+                </div>
+                
+                <p class="text-muted mb-4">Your GIF has been processed and optimized for OLED displays. You can download the production-ready C header file below.</p>
 
-    <a class="btn btn-success mb-3" href="/download/{{ filename }}">Download Header File</a>
+                <div class="d-grid gap-3 d-md-flex mb-5">
+                    <a class="btn btn-primary px-4 py-2" href="/download/{{ filename }}">
+                        Download .h File
+                    </a>
+                    <a class="btn btn-outline-secondary px-4 py-2" href="/">
+                        Convert Another
+                    </a>
+                </div>
 
-    <h3>C Code:</h3>
-    <textarea class="form-control mb-3" readonly>{{ code }}</textarea>
-
-    <p><a class="btn btn-secondary" href="/">Convert another GIF</a></p>
+                <label class="form-label text-muted small text-uppercase fw-bold">Generated C Code Preview</label>
+                <div class="code-container">
+                    <pre><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">{{ code }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
