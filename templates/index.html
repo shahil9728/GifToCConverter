@@ -9,16 +9,27 @@
     <div class="row justify-content-center">
         <div class="col-lg-6">
             <div class="main-card">
-                <form method="post" enctype="multipart/form-data">
+                <form method="post" enctype="multipart/form-data" id="uploadForm">
                     <div class="mb-4 text-start">
                         <label for="giffile" class="form-label">Upload your GIF animation</label>
                         <input class="form-control" type="file" name="giffile" id="giffile" accept="image/gif" required>
                         <div class="form-text text-muted mt-2">Maximum file size: 5MB. Only .gif files supported.</div>
                     </div>
-                    <button class="btn btn-primary w-100 py-3" type="submit">
-                        Generate Header File
+                    <button class="btn btn-primary w-100 py-3" type="submit" id="submitBtn">
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        <span class="btn-text">Generate Header File</span>
+                        <span class="loading-text" style="display:none;">Processing...</span>
                     </button>
                 </form>
+
+                <script>
+                    document.getElementById('uploadForm').onsubmit = function() {
+                        const btn = document.getElementById('submitBtn');
+                        btn.classList.add('loading');
+                        btn.disabled = true;
+                        btn.querySelector('.loading-text').style.display = 'inline-block';
+                    };
+                </script>
                 
                 {% if error %}
                     <div class="alert alert-danger mt-4 border-0 bg-danger bg-opacity-10 text-danger" role="alert">
