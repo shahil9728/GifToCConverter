@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2 class="mb-3">Conversion Result</h2>
+    <p class="lead">Your GIF has been converted. You can download the header file or copy the code below.</p>
+
+    <a class="btn btn-success mb-3" href="/download/{{ filename }}">Download Header File</a>
+
+    <h3>C Code:</h3>
+    <textarea class="form-control mb-3" readonly>{{ code }}</textarea>
+
+    <p><a class="btn btn-secondary" href="/">Convert another GIF</a></p>
+{% endblock %}

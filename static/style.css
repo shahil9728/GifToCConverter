@@ -1,0 +1,28 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f4f7f6 0%, #e2e8f0 100%);
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* The container is largely handled by Bootstrap now */
+
+
+h1, h2 {
+    color: #444;
+}
+
+/* Buttons use Bootstrap styles; no custom rules needed */
+
+textarea {
+    font-family: monospace;
+}
+
+input[type="file"] {
+    margin: 10px 0;
+}
+
+/* footer inherits styling from base.html */
+
+/* use Bootstrap alert classes instead */
