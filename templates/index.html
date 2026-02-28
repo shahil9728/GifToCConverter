@@ -4,7 +4,8 @@
 <section class="hero-section">
     <div class="feature-tag">Instant Conversion</div>
     <h1 class="hero-title">Transform GIFs into<br>OLED Ready Code</h1>
-    <p class="hero-subtitle">The professional tool for embedded developers. Convert your animations to C header files optimized for SSD1306 and SH1106 displays.</p>
+    <p class="hero-subtitle">The professional tool for embedded developers. Convert your animations to C header files
+        optimized for SSD1306 and SH1106 displays.</p>
 
     <div class="row justify-content-center">
         <div class="col-lg-6">
@@ -12,7 +13,8 @@
                 <form method="post" enctype="multipart/form-data" id="uploadForm">
                     <div class="mb-4 text-start">
                         <label for="giffile" class="form-label">Upload your GIF animation</label>
-                        <input class="form-control" type="file" name="giffile" id="giffile" accept="image/gif" required>
+                        <input class="form-control" type="file" name="giffile" id="giffile" accept="image/gif"
+                            style="padding: 20px" required>
                         <div class="form-text text-muted mt-2">Maximum file size: 5MB. Only .gif files supported.</div>
                     </div>
                     <button class="btn btn-primary w-100 py-3" type="submit" id="submitBtn">
@@ -23,18 +25,18 @@
                 </form>
 
                 <script>
-                    document.getElementById('uploadForm').onsubmit = function() {
+                    document.getElementById('uploadForm').onsubmit = function () {
                         const btn = document.getElementById('submitBtn');
                         btn.classList.add('loading');
                         btn.disabled = true;
                         btn.querySelector('.loading-text').style.display = 'inline-block';
                     };
                 </script>
-                
+
                 {% if error %}
-                    <div class="alert alert-danger mt-4 border-0 bg-danger bg-opacity-10 text-danger" role="alert">
-                        {{ error }}
-                    </div>
+                <div class="alert alert-danger mt-4 border-0 bg-danger bg-opacity-10 text-danger" role="alert">
+                    {{ error }}
+                </div>
                 {% endif %}
             </div>
         </div>
